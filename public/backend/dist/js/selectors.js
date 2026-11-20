@@ -227,4 +227,12 @@ $(document).ready(function() {
     $("#artist_id").select2({
         allowClear: true
     });
+
+    // Selector múltiple de artistas del formulario de canciones (create y edit).
+    // No lleva allowClear porque con "multiple" Select2 no lo usa: cada artista se
+    // quita con la x de su etiqueta.
+    $("#artist_ids").select2({
+        placeholder: "Select the artists",
+        width: '100%'
+    });
 });
