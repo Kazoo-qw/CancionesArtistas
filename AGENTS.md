@@ -60,7 +60,7 @@ C:\laragon\bin\composer\composer.bat <comando>
 
 ## Advertencias de este repositorio (revisar antes de tocar Git)
 
-- **`.env` está versionado y NO está en `.gitignore`** (viola art. 2.3): avisa antes de cualquier `git add`. `vendor/` también está versionado (~10.300 archivos). Nunca imprimas valores de `.env`.
+- **`.env` ya NO se versiona (desde el 2026-12-02)**: se añadió a `.gitignore` y se sacó del índice con `git rm --cached`; el mismo día se **purgó del historial**. Antes **sí** estaba versionado y llegó a exponer una **contraseña de aplicación de Gmail** en un repositorio **público**; esa credencial se **revocó** ese día. `vendor/` sigue versionado (~10.300 archivos, también contra el art. 2.3): avisa antes de cualquier `git add`. Nunca imprimas valores de `.env` ni pongas credenciales reales en un archivo versionado.
 - `.gitignore` **sí** excluye `/public/AdminLTE-v3.2.0-master` (fuente de la plantilla, 118 MB) y `/vendor`. Si un `git add .` te ofrece miles de archivos de esa carpeta, algo falló: no la subas.
 - Rama por defecto: **`main`** (los apuntes dicen `master`). Remoto `origin` → GitHub. **Confirma antes de `git push`.**
 - **`app/Models/Song.php` estaba roto** (corregido el 2026-10-01): `casts(): array` **sin cuerpo** → `php -l` y `pint --test` fallaban, pero `php artisan test` **no** lo detecta porque ninguna prueba carga el modelo. Lección: nunca des por sano un archivo solo porque las pruebas pasen; verifica con `php -l`. Ahora `casts()` devuelve `['release_date' => 'date:Y-m-d']`.
@@ -112,4 +112,4 @@ En clase se va **hasta factories y seeders** (`MEMORY.md` §1): **consultas Eloq
 
 ## Git
 
-Commits pequeños con mensaje en español en `main`. Confirma con el estudiante antes de `git push`; avisa si un `git add` arrastraría `.env` o `vendor/`.
+Commits pequeños con mensaje en español en `main`. Confirma con el estudiante antes de `git push` — **y con más razón ante un `push --force`**, que reescribe el historial remoto. Avisa si un `git add` arrastraría `vendor/` (`.env` ya está en `.gitignore`).
