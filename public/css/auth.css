@@ -1,0 +1,287 @@
+/*
+ * Estilos propios de las pantallas de invitado (portada, login, registro
+ * y recuperación de contraseña).
+ *
+ * Se cargan SOLO desde layouts/app_authentication.blade.php con
+ * asset('css/auth.css'). No pasan por Vite ni por npm.
+ *
+ * Paleta: la de AdminLTE (#007bff) más dos acentos para la ilustración.
+ */
+
+:root {
+    --auth-primary: #007bff;
+    --auth-primary-soft: #3d8bfd;
+    --auth-accent: #ffc107;
+    --auth-ink: #0b1220;
+    --auth-ink-2: #12294d;
+    --auth-ink-3: #0d3a6b;
+    --auth-fondo: #f4f6f9;
+}
+
+body.auth-page {
+    background: var(--auth-fondo);
+}
+
+/* ------------------------------------------------------------------
+ * Estructura: pantalla dividida (ilustración | formulario)
+ * ------------------------------------------------------------------ */
+
+.auth-split {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* Panel de la ilustración: oculto en móvil, visible desde tablet */
+.auth-visual {
+    position: relative;
+    display: none;
+    flex: 1 1 55%;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2.5rem 3rem;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(140deg, var(--auth-ink) 0%, var(--auth-ink-2) 55%, var(--auth-ink-3) 100%);
+}
+
+.auth-visual__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: #fff;
+}
+
+.auth-visual__brand:hover,
+.auth-visual__brand:focus {
+    color: var(--auth-accent);
+    text-decoration: none;
+}
+
+.auth-visual__brand:focus-visible {
+    outline: 2px solid var(--auth-accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.auth-visual__art {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 0;
+}
+
+.auth-visual__art svg {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+}
+
+.auth-visual__tagline {
+    margin: 0;
+    font-size: .95rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .72);
+}
+
+/* Panel del formulario */
+.auth-panel {
+    display: flex;
+    flex: 1 1 45%;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.25rem;
+    background: var(--auth-fondo);
+}
+
+/* Las vistas de auth siguen usando .login-box / .register-box; aquí se
+   reajustan para ocupar el panel, sin el margen fijo de AdminLTE */
+.auth-panel .login-box,
+.auth-panel .register-box {
+    width: 100%;
+    margin: 0;
+}
+
+.auth-panel .login-box {
+    max-width: 400px;
+}
+
+.auth-panel .register-box {
+    max-width: 440px;
+}
+
+.auth-panel .card {
+    border-top-width: 3px;
+    box-shadow: 0 18px 40px rgba(11, 18, 32, .12);
+}
+
+/* Aviso de campo inválido: visible siempre que la vista lo pinte
+   (el servidor lo pone con data-server-error y jquery-validation con d-block) */
+.auth-panel .invalid-feedback {
+    display: block;
+    margin-top: .25rem;
+    font-size: .875rem;
+}
+
+/* Botón de mostrar/ocultar contraseña dentro del input-group */
+.auth-panel .btn-toggle-password {
+    min-width: 46px;
+}
+
+/* Medidor orientativo de la contraseña (registro) */
+.auth-panel .auth-strength .progress {
+    height: .35rem;
+    background-color: #e9ecef;
+}
+
+.auth-panel .auth-strength small {
+    display: block;
+    margin-top: .25rem;
+}
+
+/* Vista previa de la foto de perfil elegida */
+.auth-panel .auth-photo-preview {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.auth-panel .auth-photo-preview img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border: 1px solid #dee2e6;
+}
+
+/* El nombre del archivo elegido no debe romper el ancho de la tarjeta */
+.auth-panel .custom-file-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Copia pequeña de la ilustración dentro de la tarjeta (solo móvil) */
+.auth-panel .auth-art-sm {
+    max-width: 200px;
+}
+
+.auth-panel .auth-art-sm svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (min-width: 992px) {
+    .auth-visual {
+        display: flex;
+    }
+}
+
+/* ------------------------------------------------------------------
+ * Botones: realce suave al pasar el ratón
+ * ------------------------------------------------------------------ */
+
+.auth-panel .btn {
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.auth-panel .btn:hover,
+.auth-panel .btn:focus {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(11, 18, 32, .18);
+}
+
+/* ------------------------------------------------------------------
+ * Animaciones: solo si el sistema NO pidió reducir movimiento
+ * ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Entrada de la tarjeta del formulario */
+    .auth-panel .card {
+        animation: auth-card-in .55s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    /* El vinilo gira sobre su propio centro */
+    .ill-vinyl {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: ill-spin 26s linear infinite;
+    }
+
+    /* Barras del ecualizador: laten desde su base */
+    .ill-eq-bar {
+        transform-box: fill-box;
+        transform-origin: bottom;
+        animation: ill-eq 1.4s ease-in-out infinite;
+    }
+
+    .ill-eq-bar:nth-child(2) { animation-delay: .12s; }
+    .ill-eq-bar:nth-child(3) { animation-delay: .24s; }
+    .ill-eq-bar:nth-child(4) { animation-delay: .36s; }
+    .ill-eq-bar:nth-child(5) { animation-delay: .48s; }
+    .ill-eq-bar:nth-child(6) { animation-delay: .60s; }
+
+    /* Notas musicales flotando */
+    .ill-note {
+        animation: ill-float 7s ease-in-out infinite;
+    }
+
+    .ill-note--b {
+        animation-delay: -2.5s;
+    }
+}
+
+@keyframes auth-card-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ill-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ill-eq {
+    0%,
+    100% {
+        transform: scaleY(.55);
+    }
+
+    50% {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes ill-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Apagado explícito cuando el usuario pide menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

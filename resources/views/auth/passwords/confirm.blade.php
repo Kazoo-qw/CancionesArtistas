@@ -1,49 +1,51 @@
-@extends('layouts.app')
+@extends('layouts.app_authentication')
+
+@section('title', 'Confirm Password')
 
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Confirm Password') }}</div>
+    <div class="login-box">
+        <div class="card card-outline card-primary">
+            <div class="card-body">
+                <p class="login-box-msg">Confirm your password</p>
 
-                <div class="card-body">
-                    {{ __('Please confirm your password before continuing.') }}
+                <p class="text-muted text-center small mb-4">
+                    Please confirm your password before continuing.
+                </p>
 
-                    <form method="POST" action="{{ route('password.confirm') }}">
-                        @csrf
+                <form id="confirm-form" method="POST" action="{{ route('password.confirm') }}" novalidate>
+                    @csrf
 
-                        <div class="row mb-3">
-                            <label for="password" class="col-md-4 col-form-label text-md-end">{{ __('Password') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
-
-                                @error('password')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
+                    <div class="form-group mb-3">
+                        <div class="input-group">
+                            <input id="password" type="password" name="password"
+                                class="form-control @error('password') is-invalid @enderror"
+                                placeholder="Password"
+                                required maxlength="255" autocomplete="current-password" autofocus>
+                            <div class="input-group-append">
+                                <div class="input-group-text">
+                                    <span class="fas fa-lock" aria-hidden="true"></span>
+                                </div>
+                            </div>
+                            <div class="input-group-append">
+                                @include('partials.password-toggle', ['target' => '#password'])
                             </div>
                         </div>
+                        @error('password')
+                            <span class="invalid-feedback d-block" data-server-error role="alert">
+                                {{ $message }}
+                            </span>
+                        @enderror
+                    </div>
 
-                        <div class="row mb-0">
-                            <div class="col-md-8 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Confirm Password') }}
-                                </button>
+                    <button type="submit" class="btn btn-primary btn-block mt-3">Confirm</button>
+                </form>
 
-                                @if (Route::has('password.request'))
-                                    <a class="btn btn-link" href="{{ route('password.request') }}">
-                                        {{ __('Forgot Your Password?') }}
-                                    </a>
-                                @endif
-                            </div>
-                        </div>
-                    </form>
-                </div>
+                @if (Route::has('password.request'))
+                    <p class="mt-3 mb-0 text-center">
+                        <a href="{{ route('password.request') }}">Forgot your password?</a>
+                    </p>
+                @endif
             </div>
         </div>
     </div>
-</div>
 @endsection

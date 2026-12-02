@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Foundation\Auth\RegistersUsers;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
@@ -51,6 +52,8 @@ class RegisterController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+            // La foto es opcional (art. 8.10): si viene, se valida antes de guardar.
+            'photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp,avif', 'max:2048'],
         ]);
     }
 
@@ -65,6 +68,25 @@ class RegisterController extends Controller
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
+            'photo' => $this->guardarFoto($data['photo'] ?? null),
         ]);
+    }
+
+    /**
+     * Guarda la foto de perfil en public/uploads/users/ y devuelve solo el
+     * nombre del archivo, que es lo que guarda users.photo y lo que lee el
+     * topbar (uploads/users/<foto>). El nombre lo genera Laravel con
+     * hashName(): nunca se usa el nombre que manda el navegador.
+     */
+    private function guardarFoto(?UploadedFile $foto): ?string
+    {
+        if (! $foto) {
+            return null;
+        }
+
+        $nombre = $foto->hashName();
+        $foto->move(public_path('uploads/users'), $nombre);
+
+        return $nombre;
     }
 }

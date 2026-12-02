@@ -1,35 +1,47 @@
 @extends('layouts.app_authentication')
 
-@section('title','Reset Password')
+@section('title', 'Forgot Password')
 
 @section('content')
-<div class="login-box">
-    <div class="card card-outline card-primary">
-        {{-- El logo de la plantilla todavía no está en public/: se quita el <img> para no mostrar el icono roto --}}
-        <div class="card-body">
-            @if (session('status'))
-                <div class="alert alert-success" role="alert">
-                    {{ session('status') }}
-                </div>
-            @endif
-            <form action="{{ route('password.email') }}" method="POST">
-                @csrf
-                <div class="form-group has-feedback">
-                    <input id="email" type="email" name="email" class="form-control @error('email') is-invalid @enderror" placeholder="Email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-                    <span class="glyphicon glyphicon-envelope form-control-feedback"></span>
-                    @error('email')
-                        <span class="invalid-feedback" role="alert">
-                            <strong>{{ $message }}</strong>
-                        </span>
-                    @enderror
-                </div>
-                <div class="row">
-                    <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
-                        <button type="submit" class="btn btn-primary btn-block">{{ __('Send Password Reset Link') }}</button>
+    <div class="login-box">
+        <div class="card card-outline card-primary">
+            <div class="card-body">
+                <p class="login-box-msg">Forgot your password?</p>
+
+                <p class="text-muted text-center small mb-4">
+                    Enter the email of your account and we will send you a link to choose a new password.
+                </p>
+
+                {{-- El aviso de "link sent" (session('status')) lo muestra el toast del layout. --}}
+                <form id="forgot-form" method="POST" action="{{ route('password.email') }}" novalidate>
+                    @csrf
+
+                    <div class="form-group mb-3">
+                        <div class="input-group">
+                            <input id="email" type="email" name="email"
+                                class="form-control @error('email') is-invalid @enderror"
+                                value="{{ old('email') }}" placeholder="Email"
+                                required maxlength="255" autocomplete="email" autofocus>
+                            <div class="input-group-append">
+                                <div class="input-group-text">
+                                    <span class="fas fa-envelope" aria-hidden="true"></span>
+                                </div>
+                            </div>
+                        </div>
+                        @error('email')
+                            <span class="invalid-feedback d-block" data-server-error role="alert">
+                                {{ $message }}
+                            </span>
+                        @enderror
                     </div>
-                </div>
-            </form>
+
+                    <button type="submit" class="btn btn-primary btn-block mt-3">Send reset link</button>
+                </form>
+
+                <p class="mt-3 mb-0 text-center">
+                    <a href="{{ route('login') }}">Back to log in</a>
+                </p>
+            </div>
         </div>
-    </div>		
-</div>
+    </div>
 @endsection
